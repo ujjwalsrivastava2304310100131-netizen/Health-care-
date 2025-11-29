@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare - Health & Wellness</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #fff, #f0f8ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #ffd700;
+            transform: translateY(-2px);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: #ffd700;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Search Bar */
+        .search-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-box {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 25px;
+            padding: 0.8rem 1rem 0.8rem 3rem;
+            color: white;
+            font-size: 1rem;
+            width: 250px;
+            transition: all 0.3s ease;
+        }
+
+        .search-box::placeholder {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .search-box:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.5);
+            width: 300px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            max-height: 300px;
+            overflow-y: auto;
+            display: none;
+            z-index: 1001;
+            margin-top: 5px;
+        }
+
+        .search-result-item {
+            padding: 1rem;
+            border-bottom: 1px solid #f0f0f0;
+            cursor: pointer;
+            transition: background 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .search-result-item:hover {
+            background: #f8f9ff;
+        }
+
+        .search-result-item:last-child {
+            border-bottom: none;
+        }
+
+        .search-result-icon {
+            font-size: 1.5rem;
+        }
+
+        .search-no-results {
+            padding: 1.5rem;
+            text-align: center;
+            color: #666;
+            font-style: italic;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* ENHANCED Hero Section with Creative Medical Background */
+        .hero {
+            background: linear-gradient(rgba(102, 126, 234, 0.9), rgba(118, 75, 162, 0.9)), 
+                        url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 70px;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(102,126,234,0.2) 0%, transparent 50%);
+        }
+
+        /* Doctor Images - Enhanced with Creative Medical Images */
+        .doctor-image {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .doctor-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(102, 126, 234, 0.7), rgba(118, 75, 162, 0.7));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .doctor-card:hover .doctor-image::after {
+            opacity: 1;
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #2c3e50;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        /* Doctors Grid */
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .doctor-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .doctor-info {
+            padding: 2rem;
+        }
+
+        .doctor-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+
+        .doctor-specialty {
+            color: #667eea;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .doctor-experience {
+            color: #7f8c8d;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .specialty-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin: 0.5rem 0;
+        }
+
+        /* Filter Buttons */
+        .doctors-filter {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.7rem 1.5rem;
+            border: 2px solid #e1e8ed;
+            background: white;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        /* About Section - Enhanced with Creative Images */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .about-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+            border-top: 4px solid #667eea;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        .about-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .about-image {
+            height: 120px;
+            margin-bottom: 1.5rem;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Appointments Section - Enhanced Images */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+            border-top: 4px solid #28a745;
+            position: relative;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .medicine-image {
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .medicine-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(40, 167, 69, 0.1), rgba(46, 204, 113, 0.1));
+        }
+
+        /* Bill Payment Section - Enhanced with Medical Finance Images */
+        .bill-payment-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .bill-summary {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            border-top: 4px solid #28a745;
+            position: relative;
+        }
+
+        .bill-summary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 200px;
+            background: url('https://images.unsplash.com/photo-1603360946369-dc9bb6258143?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');
+            background-size: cover;
+            background-position: center;
+            border-radius: 16px 16px 0 0;
+        }
+
+        .bill-summary-content {
+            position: relative;
+            z-index: 2;
+            background: rgba(255,255,255,0.95);
+            padding: 2rem;
+            border-radius: 0 0 16px 16px;
+        }
+
+        .bill-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .bill-item:last-child {
+            border-bottom: none;
+            font-weight: bold;
+            font-size: 1.3rem;
+            color: #28a745;
+        }
+
+        .payment-form-container {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            border-top: 4px solid #007bff;
+        }
+
+        /* Reports Section - Enhanced Background */
+        .reports-hero {
+            background: linear-gradient(135deg, rgba(40,167,69,0.1), rgba(102,126,234,0.1)), 
+                        url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 4rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            margin: 2rem auto;
+            max-width: 800px;
+            color: #2c3e50;
+        }
+
+        /* Auth styles */
+        .auth-container {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(102,126,234,0.05), rgba(118,75,162,0.05));
+        }
+
+        .auth-form {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e1e8ed;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .payment-btn {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            border-top: 4px solid #28a745;
+        }
+
+        .payment-btn:hover {
+            box-shadow: 0 10px 30px rgba(40, 167, 69, 0.4);
+        }
+
+        .payment-method-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .payment-tab {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid #e1e8ed;
+            background: white;
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .payment-tab.active,
+        .payment-tab:hover {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white;
+            border-color: #007bff;
+        }
+
+        .payment-tab-content {
+            display: none;
+        }
+
+        .payment-tab-content.active {
+            display: block;
+        }
+
+        .card-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 3rem 2rem 1rem;
+            margin-top: 5rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #ffd700;
+        }
+
+        .footer-section a {
+            color: #bdc3c7;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #34495e;
+            color: #bdc3c7;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background-color: rgba(102, 126, 234, 0.95);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                padding: 2rem 0;
+                backdrop-filter: blur(10px);
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .search-box {
+                width: 200px;
+            }
+
+            .search-box:focus {
+                width: 250px;
+            }
+
+            .doctors-filter {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .bill-payment-container {
+                grid-template-columns: 1fr;
+            }
+
+            .card-details {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 3rem 1rem;
+            }
+
+            .hero {
+                background-attachment: scroll;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">MediCare</div>
+            <div class="nav-left">
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home" onclick="showSection('home')">Home</a></li>
+                    <li><a href="#about" onclick="showSection('about')">About</a></li>
+                    <li><a href="#doctors" onclick="showSection('doctors')">Doctors</a></li>
+                    <li><a href="#appointments" onclick="showSection('appointments')">Appointments</a></li>
+                    <li><a href="#payments" onclick="showSection('payments')">Payments</a></li>
+                    <li><a href="#reports" onclick="showSection('reports')">Reports</a></li>
+                </ul>
+                <div class="search-container">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" class="search-box" id="searchInput" placeholder="Search doctors, services...">
+                    <div class="search-results" id="searchResults"></div>
+                </div>
+            </div>
+            <div class="nav-right">
+                <ul class="nav-links" id="authLinks">
+                    <li><a href="#login" onclick="showSection('login')">Login</a></li>
+                    <li><a href="#signup" onclick="showSection('signup')">Sign Up</a></li>
+                </ul>
+                <div class="hamburger" onclick="toggleMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Enhanced Home Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 style="font-size: 3.5rem; margin-bottom: 1rem; animation: fadeInUp 1s ease;">Your Health, Our Priority</h1>
+            <p style="font-size: 1.3rem; margin-bottom: 2rem; animation: fadeInUp 1s ease 0.2s both;">Comprehensive healthcare services with cutting-edge technology and compassionate care.</p>
+            <a href="#appointments" class="cta-button" onclick="showSection('appointments')" style="animation: fadeInUp 1s ease 0.4s both;">Book Appointment</a>
+        </div>
+    </section>
+
+    <!-- Enhanced Bill Payment Section -->
+    <section id="payments" class="hidden">
+        <div>
+            <h2 class="section-title">Online Bill Payment</h2>
+            <div class="bill-payment-container">
+                <div class="bill-summary">
+                    <div class="bill-summary-content">
+                        <h3 style="color: #28a745; margin-bottom: 2rem;">📋 Bill Summary</h3>
+                        <div class="bill-item">
+                            <span>Consultation Fee (Dr. Sarah Johnson)</span>
+                            <span>$150.00</span>
+                        </div>
+                        <div class="bill-item">
+                            <span>Laboratory Tests</span>
+                            <span>$75.00</span>
+                        </div>
+                        <div class="bill-item">
+                            <span>Medication</span>
+                            <span>$45.00</span>
+                        </div>
+                        <div class="bill-item">
+                            <span>Taxes (8.25%)</span>
+                            <span>$22.05</span>
+                        </div>
+                        <div class="bill-item">
+                            Total Amount Due
+                            <span>$292.05</span>
+                        </div>
+                        <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 2px solid #f0f0f0;">
+                            <p><strong>Invoice #:</strong> MED-2025-001234</p>
+                            <p><strong>Due Date:</strong> Dec 15, 2025</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="payment-form-container">
+                    <h3 style="color: #007bff; margin-bottom: 1rem;">💳 Choose Payment Method</h3>
+                    <div class="payment-method-tabs">
+                        <div class="payment-tab active" data-tab="card">Credit/Debit Card</div>
+                        <div class="payment-tab" data-tab="upi">UPI</div>
+                        <div class="payment-tab" data-tab="wallet">Digital Wallet</div>
+                    </div>
+                    
+                    <div id="card-payment" class="payment-tab-content active">
+                        <form id="cardForm">
+                            <div class="form-group">
+                                <label>Card Number</label>
+                                <input type="text" placeholder="1234 5678 9012 3456" maxlength="19">
+                            </div>
+                            <div class="card-details">
+                                <div class="form-group">
+                                    <label>Expiry Date</label>
+                                    <input type="text" placeholder="MM/YY" maxlength="5">
+                                </div>
+                                <div class="form-group">
+                                    <label>CVV</label>
+                                    <input type="text" placeholder="123" maxlength="4">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Cardholder Name</label>
+                                <input type="text" placeholder="John Doe">
+                            </div>
+                            <button type="submit" class="submit-btn payment-btn">Pay $292.05 Now</button>
+                        </form>
+                    </div>
+
+                    <div id="upi-payment" class="payment-tab-content">
+                        <form id="upiForm">
+                            <div class="form-group">
+                                <label>UPI ID</label>
+                                <input type="text" placeholder="yourname@paytm">
+                            </div>
+                            <button type="submit" class="submit-btn payment-btn">Pay via UPI</button>
+                        </form>
+                    </div>
+
+                    <div id="wallet-payment" class="payment-tab-content">
+                        <form id="walletForm">
+                            <div class="form-group">
+                                <label>Select Wallet</label>
+                                <select>
+                                    <option>PayPal</option>
+                                    <option>Google Pay</option>
+                                    <option>PhonePe</option>
+                                    <option>Amazon Pay</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="submit-btn payment-btn">Pay via Wallet</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctors Section with Enhanced Doctor Images -->
+    <section id="doctors" class="hidden">
+        <div>
+            <h2 class="section-title">Our Expert Doctors</h2>
+            <div class="doctors-filter">
+                <button class="filter-btn active" data-filter="all">All Specialties</button>
+                <button class="filter-btn" data-filter="cardiology">Cardiology</button>
+                <button class="filter-btn" data-filter="neurology">Neurology</button>
+                <button class="filter-btn" data-filter="pediatrics">Pediatrics</button>
+                <button class="filter-btn" data-filter="orthopedics">Orthopedics</button>
+                <button class="filter-btn" data-filter="dermatology">Dermatology</button>
+            </div>
+            <div class="doctors-grid" id="doctorsGrid"></div>
+        </div>
+    </section>
+
+    <!-- Enhanced About Section -->
+    <section id="about" class="hidden">
+        <div>
+            <h2 class="section-title">About MediCare</h2>
+            <div class="about-grid">
+                <div class="about-card">
+                    <div class="about-image" style="background-image: url('https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80')"></div>
+                    <h3>24/7 Emergency</h3>
+                    <p>Round-the-clock emergency services with state-of-the-art facilities and expert medical staff.</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-image" style="background-image: url('https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80')"></div>
+                    <h3>Expert Doctors</h3>
+                    <p>Board-certified specialists with years of experience in various medical fields.</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-image" style="background-image: url('https://images.unsplash.com/photo-1585399822294-7d8b07754e81?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80')"></div>
+                    <h3>Advanced Technology</h3>
+                    <p>Latest diagnostic equipment and treatment technologies for accurate care.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enhanced Appointments Section -->
+    <section id="appointments" class="hidden">
+        <div>
+            <h2 class="section-title">Book Appointment</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="medicine-image" style="background-image: url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80')"></div>
+                    <h3>Schedule Online</h3>
+                    <p>Select your preferred doctor and time slot instantly.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="medicine-image" style="background-image: url('https://images.unsplash.com/photo-1518643594806-80dc309ecead?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80')"></div>
+                    <h3>Prescription</h3>
+                    <p>Digital prescriptions and medication reminders.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="medicine-image" style="background-image: url('https://images.unsplash.com/photo-1587115865428-7ee1172dd940?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80')"></div>
+                    <h3>Video Consult</h3>
+                    <p>Consult with doctors via secure video calls.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enhanced Reports Section -->
+    <section id="reports" class="hidden">
+        <div>
+            <h2 class="section-title">Medical Reports</h2>
+            <div class="reports-hero">
+                <h3 style="font-size: 2rem; margin-bottom: 1rem;">🔒 Secure Access</h3>
+                <p style="font-size: 1.2rem;">Access all your medical reports, test results, and health records securely from one place.</p>
+                <div style="margin-top: 2rem;">
+                    <button class="submit-btn" onclick="alert('Coming Soon!')" style="max-width: 250px; margin: 0 auto; display: block;">View Reports</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login & Signup sections (unchanged structure) -->
+    <section id="login" class="hidden">
+        <div class="auth-container">
+            <div class="auth-form">
+                <h2 style="text-align: center; margin-bottom: 2rem; color: #2c3e50;">Login</h2>
+                <form>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Login</button>
+                </form>
+                <p style="text-align: center; margin-top: 1rem; color: #666;">
+                    Don't have an account? <a href="#" onclick="showSection('signup')">Sign up here</a>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="signup" class="hidden">
+        <div class="auth-container">
+            <div class="auth-form">
+                <h2 style="text-align: center; margin-bottom: 2rem; color: #2c3e50;">Create Account</h2>
+                <form>
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="tel" placeholder="Enter your phone number" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="Create a password" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Sign Up</button>
+                </form>
+                <p style="text-align: center; margin-top: 1rem; color: #666;">
+                    Already have an account? <a href="#" onclick="showSection('login')">Login here</a>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>MediCare</h3>
+                <p>Leading healthcare provider committed to your wellness journey.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#doctors">Doctors</a>
+                <a href="#appointments">Appointments</a>
+                <a href="#payments">Payments</a>
+            </div>
+            <div class="footer-section">
+                <h3>Services</h3>
+                <a href="#appointments">Book Appointment</a>
+                <a href="#payments">Pay Bills</a>
+                <a href="#reports">View Reports</a>
+                <a href="#doctors">Find Doctor</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>📞 +1 (555) 123-4567</p>
+                <p>📧 info@medicare.com</p>
+                <p>🏥 123 Health St, Medical City</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 MediCare. All rights reserved. Images from Unsplash [web:16][web:11]</p>
+        </div>
+    </footer>
+
+    <script>
+        // Enhanced Doctors Database with Creative Medical Images
+        const doctors = [
+            {
+                id: 1,
+                name: "Dr. Sarah Johnson",
+                specialty: "Cardiology",
+                experience: "15+ years in heart care",
+                image: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                filter: "cardiology"
+            },
+            {
+                id: 2,
+                name: "Dr. Michael Chen",
+                specialty: "Neurology",
+                experience: "Specialist in brain & spine disorders",
+                image: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                filter: "neurology"
+            },
+            {
+                id: 3,
+                name: "Dr. Emily Davis",
+                specialty: "Pediatrics",
+                experience: "Child healthcare specialist",
+                image: "https://images.unsplash.com/photo-1567174629910-ec3df21e64d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                filter: "pediatrics"
+            },
+            {
+                id: 4,
+                name: "Dr. James Wilson",
+                specialty: "Orthopedics",
+                experience: "Joint replacement specialist",
+                image: "https://images.unsplash.com/photo-1518667879097-415973ae766c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                filter: "orthopedics"
+            },
+            {
+                id: 5,
+                name: "Dr. Lisa Rodriguez",
+                specialty: "Dermatology",
+                experience: "Skin cancer & cosmetic dermatology",
+                image: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                filter: "dermatology"
+            },
+            {
+                id: 6,
+                name: "Dr. David Patel",
+                specialty: "Oncology",
+                experience: "Cancer treatment specialist",
+                image: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                filter: "oncology"
+            },
+            {
+                id: 7,
+                name: "Dr. Rachel Kim",
+                specialty: "Ophthalmology",
+                experience: "Eye surgery & vision care",
+                image: "https://images.unsplash.com/photo-1519940326017-ede5addf9efa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                filter: "ophthalmology"
+            },
+            {
+                id: 8,
+                name: "Dr. Thomas Lee",
+                specialty: "Gastroenterology",
+                experience: "Digestive system disorders",
+                image: "https://images.unsplash.com/photo-1594824636198-581da098e86b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                filter: "gastroenterology"
+            },
+            {
+                id: 9,
+                name: "Dr. Maria Garcia",
+                specialty: "Endocrinology",
+                experience: "Diabetes & hormone specialist",
+                image: "https://images.unsplash.com/photo-1571863533935-b0133abaf421?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                filter: "endocrinology"
+            },
+            {
+                id: 10,
+                name: "Dr. Robert Singh",
+                specialty: "Pulmonology",
+                experience: "Lung & respiratory specialist",
+                image: "https://images.unsplash.com/photo-1581556562205-19d1e4d6e8eb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                filter: "pulmonology"
+            },
+            {
+                id: 11,
+                name: "Dr. Anna Brown",
+                specialty: "Psychiatry",
+                experience: "Mental health specialist",
+                image: "https://images.unsplash.com/photo-1610399677658-dd63e9e59300?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                filter: "psychiatry"
+            },
+            {
+                id: 12,
+                name: "Dr. Kevin Taylor",
+                specialty: "Urology",
+                experience: "Kidney & urinary tract disorders",
+                image: "https://images.unsplash.com/photo-1596526296790-3a4a9de5955d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                filter: "urology"
+            }
+        ];
+
+        // Updated search data
+        const searchData = [
+            ...doctors.map(d => ({
+                icon: '👨‍⚕️',
+                title: d.name,
+                subtitle: d.specialty,
+                action: `filterDoctor('${d.filter}')`
+            })),
+            { icon: '📅', title: 'Book Appointment', subtitle: 'Schedule online consultation', action: 'showSection("appointments")' },
+            { icon: '💳', title: 'Pay Bills', subtitle: 'Online bill payment', action: 'showSection("payments")' },
+            { icon: '📋', title: 'Medical Reports', subtitle: 'View test results', action: 'showSection("reports")' }
+        ];
+
+        // All existing JavaScript functionality remains the same
+        function initPaymentTabs() {
+            const tabs = document.querySelectorAll('.payment-tab');
+            const contents = document.querySelectorAll('.payment-tab-content');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const tabId = tab.dataset.tab;
+                    
+                    tabs.forEach(t => t.classList.remove('active'));
+                    contents.forEach(c => c.classList.remove('active'));
+                    
+                    tab.classList.add('active');
+                    document.getElementById(tabId + '-payment').classList.add('active');
+                });
+            });
+        }
+
+        function initDoctors() {
+            renderDoctors(doctors);
+        }
+
+        function renderDoctors(doctorList) {
+            const grid = document.getElementById('doctorsGrid');
+            grid.innerHTML = '';
+            
+            doctorList.forEach(doctor => {
+                const card = document.createElement('div');
+                card.className = 'doctor-card';
+                card.setAttribute('data-filter', doctor.filter);
+                card.innerHTML = `
+                    <div class="doctor-image" style="background-image: url('${doctor.image}')"></div>
+                    <div class="doctor-info">
+                        <div class="doctor-name">${doctor.name}</div>
+                        <div class="doctor-specialty">${doctor.specialty}</div>
+                        <div class="specialty-badge">${doctor.specialty}</div>
+                        <p class="doctor-experience">${doctor.experience}</p>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterDoctor(specialty) {
+            document.querySelector(`[data-filter="${specialty}"]`).click();
+            showSection('doctors');
+        }
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const filter = btn.dataset.filter;
+                if (filter === 'all') {
+                    renderDoctors(doctors);
+                } else {
+                    const filtered = doctors.filter(d => d.filter === filter);
+                    renderDoctors(filtered);
+                }
+            });
+        });
+
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => section.classList.add('hidden'));
+            document.getElementById(sectionId).classList.remove('hidden');
+            document.getElementById('navLinks').classList.remove('active');
+            document.getElementById('searchInput').value = '';
+            hideSearchResults();
+            if (sectionId === 'doctors') {
+                initDoctors();
+            }
+            if (sectionId === 'payments') {
+                initPaymentTabs();
+            }
+        }
+
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        const searchInput = document.getElementById('searchInput');
+        const searchResults = document.getElementById('searchResults');
+
+        function performSearch(query) {
+            if (!query.trim()) {
+                hideSearchResults();
+                return;
+            }
+            const filtered = searchData.filter(item => 
+                item.title.toLowerCase().includes(query.toLowerCase()) ||
+                item.subtitle.toLowerCase().includes(query.toLowerCase())
+            );
+            displaySearchResults(filtered);
+        }
+
+        function displaySearchResults(results) {
+            searchResults.innerHTML = '';
+            if (results.length === 0) {
+                searchResults.innerHTML = '<div class="search-no-results">No results found</div>';
+            } else {
+                results.slice(0, 6).forEach(result => {
+                    const item = document.createElement('div');
+                    item.className = 'search-result-item';
+                    item.innerHTML = `
+                        <span class="search-result-icon">${result.icon}</span>
+                        <div>
+                            <div style="font-weight: 600; color: #2c3e50;">${result.title}</div>
+                            <div style="font-size: 0.9rem; color: #666;">${result.subtitle}</div>
+                        </div>
+                    `;
+                    item.onclick = () => eval(result.action);
+                    searchResults.appendChild(item);
+                });
+            }
+            searchResults.style.display = 'block';
+        }
+
+        function hideSearchResults() {
+            searchResults.style.display = 'none';
+        }
+
+        searchInput.addEventListener('input', (e) => performSearch(e.target.value));
+        searchInput.addEventListener('focus', () => {
+            if (searchInput.value.trim()) performSearch(searchInput.value);
+        });
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.search-container')) hideSearchResults();
+        });
+
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Payment processed successfully! (Demo mode)\n\nThank you for choosing MediCare.');
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                if (section.id !== 'home') section.classList.add('hidden');
+            });
+            initDoctors();
+            initPaymentTabs();
+        });
+    </script>
+
+    <style>
+        .hidden { display: none !important; }
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.4);
+        }
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 107, 107, 0.6);
+        }
+        .nav-right { display: flex; align-items: center; gap: 1rem; }
+    </style>
+</body>
+</html>
